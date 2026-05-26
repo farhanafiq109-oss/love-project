@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Luxury Love Scene</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #120018, #000);
+}
+
+/* 🌸 PREMIUM FLOWER */
+.flower {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: floatFlower 4s ease-in-out forwards;
+}
+
+@keyframes floatFlower {
+  0% {transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity:0;}
+  50% {opacity:1;}
+  100% {transform: translate(-50%, -50%) scale(1.2) rotate(180deg); opacity:0;}
+}
+
+/* 🌸 PETAL LAGI CANTIK */
+.petal {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, #ff4fd8, #ff0077);
+  border-radius: 50%;
+  box-shadow: 0 0 25px #ff4fd8;
+  animation: pulse 1.5s infinite;
+}
+
+.petal:nth-child(1){top:0;left:35px;}
+.petal:nth-child(2){top:35px;left:0;}
+.petal:nth-child(3){top:35px;right:0;}
+.petal:nth-child(4){bottom:0;left:35px;}
+
+.center {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, #ffff66, #ffcc00);
+  border-radius: 50%;
+  top: 40px;
+  left: 40px;
+  box-shadow: 0 0 30px yellow;
+}
+
+@keyframes pulse {
+  0%,100% {transform: scale(1);}
+  50% {transform: scale(1.15);}
+}
+
+/* 🎆 FIREWORK */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 1.6s ease-out forwards;
+  box-shadow: 0 0 15px currentColor;
+}
+
+@keyframes explode {
+  0% {transform: translate(0,0) scale(1); opacity:1;}
+  100% {transform: translate(var(--x), var(--y)) scale(0); opacity:0;}
+}
+
+/* 💖 TEXT */
+#center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letter {
+  font-size: 46px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 25px #ff4fd8, 0 0 40px #ff0077;
+  opacity: 0;
+  animation: pop 0.8s forwards;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.3) rotate(-10deg); opacity:0;}
+  100% {transform: scale(1) rotate(0deg); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 FLOWER -->
+<div class="flower">
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="center"></div>
+</div>
+
+<!-- 💖 TEXT -->
+<div id="center"></div>
+
+<script>
+function randomColor(){
+  const c=["#ff4fd8","#ff0077","#00ffff","#ffffff","#ffff00"];
+  return c[Math.floor(Math.random()*c.length)];
+}
+
+/* 🎆 FIREWORK */
+function firework(x,y){
+  for(let i=0;i<90;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+
+    f.style.left=x+"px";
+    f.style.top=y+"px";
+
+    let a=Math.random()*2*Math.PI;
+    let d=Math.random()*400;
+
+    f.style.setProperty("--x",Math.cos(a)*d+"px");
+    f.style.setProperty("--y",Math.sin(a)*d+"px");
+
+    f.style.background=randomColor();
+
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1600);
+  }
+}
+
+/* FIREWORK LOOP */
+function startFireworks(){
+  for(let i=0;i<6;i++){
+    setTimeout(()=>{
+      firework(
+        Math.random()*window.innerWidth,
+        Math.random()*window.innerHeight*0.6
+      );
+    },i*250);
+  }
+}
+
+/* 💖 TEXT */
+function startText(){
+  let word = "I LOVE U SAYANG BABY BUSUK";
+  let center = document.getElementById("center");
+
+  for(let i=0;i<word.length;i++){
+    setTimeout(()=>{
+      let el = document.createElement("div");
+      el.className = "letter";
+      el.innerText = word[i];
+      center.appendChild(el);
+    }, i*200);
+  }
+}
+
+/* FLOW */
+setTimeout(()=>{
+  startText();
+  setInterval(startFireworks,1000);
+},4000);
+</script>
+
+</body>
+</html>
